@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_variable_correlation",
+  "source_file": "Variable_Correlation.sas",
+  "source_blob_sha": "9352eb876aec4698527f92d7c04d2eed0146618a",
+  "source_commit": "a2f125d2dfd2049e69d0ab4e90026feaf8000231",
+  "notes": "MM vs MMCRED redundancy check (PROC FREQ, REG, CORR); dt library replaced by a mock insurance_t built in autoexec.sas; the trailing PROC GLM step is not included."
+}

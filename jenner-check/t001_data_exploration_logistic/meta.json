@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_data_exploration_logistic",
+  "source_file": "Data_Exploration.sas",
+  "source_blob_sha": "e3ef083d872d71cd7ead0d8715b69bb9dea72b18",
+  "source_commit": "a2f125d2dfd2049e69d0ab4e90026feaf8000231",
+  "notes": "Univariate PROC FREQ / PROC LOGISTIC screens of each predictor against INS; hw_data library replaced by a 90-row mock insurance_t built in autoexec.sas; the three steps that read datasets the script never creates (mycoefficients, PROC FREQ ODS output parameterestimates) are left out."
+}

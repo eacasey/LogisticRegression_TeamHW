@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_predictor_significance",
+  "source_file": "JG_predictorsignificance.sas",
+  "source_blob_sha": "960b8f98991fbca3bced175e5131eedf1a1bebd4",
+  "source_commit": "a2f125d2dfd2049e69d0ab4e90026feaf8000231",
+  "notes": "Chi-square and logistic screens of predictors against INS; logreg library replaced by a 90-row mock insurance_t built in autoexec.sas."
+}

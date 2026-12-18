@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-18T18:51:17.208912Z",
+  "_captured_run_id": "r_21a59e7ac21843b18f8e39f749410502",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: PROCEDURE FREQ used",
+    "NOTE: PROCEDURE CORR used",
+    "NOTE: PROCEDURE REG used"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,487 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          libname hw_data '.';
+NOTE: Libref HW_DATA was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_a1a5202357464e76b4f95be98bd9dc85
+4          /* mock insurance_t: 90 rows, deterministic */
+5          data hw_data.insurance_t;
+6
+7          	do i = 1 to 90;
+8          		acctage = round(1 + mod(i*7,23) + mod(i,5)/2, 0.1);
+9          		dda = (mod(i,5) ne 0);
+10         		ddabal = round(300 + mod(i*137,2900) + 40*i*(mod(i,3)=0), 0.01);
+11         		dep = mod(i*3,17);
+12         		depamt = round(dep*210 + mod(i*53,400), 0.01);
+13         		cashbk = (mod(i,17)=0);
+14         		checks = mod(i*5,13);
+15         		dirdep = (mod(i,4)=0);
+16         		nsf = (mod(i,9)=0);
+17         		nsfamt = nsf*mod(i*11,40);
+18         		phone = mod(i,4);
+19         		teller = mod(i,6);
+20         		sav = (mod(i,3)=0);
+21         		savbal = sav*round(500+mod(i*91,4000),0.01);
+22         		atm = (mod(i,2)=0);
+23         		atmamt = atm*round(60+mod(i*29,700),0.01);
+24         		pos = mod(i*2,11);
+25         		posamt = round(pos*37+mod(i,19),0.01);
+26         		cd = (mod(i,10)=0);
+27         		cdbal = cd*round(2000+mod(i*313,9000),0.01);
+28         		ira = (mod(i,12)=0);
+29         		irabal = ira*round(1000+mod(i*211,7000),0.01);
+30         		loc = (mod(i,15)=0);
+31         		locbal = loc*round(800+mod(i*17,3000),0.01);
+32         		inv = (mod(i,14)=0);
+33         		invbal = inv*round(900+mod(i*19,5000),0.01);
+34         		ils = (mod(i,16)=0);
+35         		ilsbal = ils*round(700+mod(i*23,2500),0.01);
+36         		mm = (mod(i,11)=0);
+37         		mmbal = mm*round(1500+mod(i*41,6000),0.01);
+38         		mmcred = mm*(1+mod(i,3));
+39         		mtg = (mod(i,13)=0);
+40         		mtgbal = mtg*round(40000+mod(i*997,90000),0.01);
+41         		cc = (mod(i,3)=1);
+42         		ccbal = cc*round(100+mod(i*43,1800),0.01);
+43         		ccpurc = cc*mod(i,4);
+44         		sdb = (mod(i,18)=0);
+45         		income = round(25 + mod(i*13,90),1);
+46         		hmown = (mod(i,3) ne 0);
+47         		lores = 1 + mod(i,20);
+48         		hmval = round(60 + mod(i*17,300),1);
+49         		age = 20 + mod(i*3,60);
+50         		crscore = 540 + mod(i*7,300);
+51         		moved = (mod(i,19)=0);
+52         		inarea = (mod(i,7) ne 0);
+53         		branch = byte(65 + mod(i,5));
+54         		res = substr('RSU',1+mod(i,3),1);
+55         		ins = (mod(i,3)=0 and dda=1) or (mod(i,7)=0) or (mod(i,10)=0 and ddabal>1500);
+56         		if ira and mod(i,24)=0 then ins=0;
+57         		output;
+58         	end;
+59         	drop i;
+60         run;
+
+NOTE: The data set HW_DATA.INSURANCE_T has 90 observations and 48 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+61
+62         /* Thurs., Aug. 20, 2020 */
+63
+64
+65         /* Instructions:  */
+66
+67         /************************************************************/
+68         /* Explore the predictor variables individually with the target variable  */
+69         /* of whether the customer bought the insurance product. */
+70         /************************************************************/
+71         /* libname hw_data: the mock data step in autoexec.sas creates hw_data.insurance_t */
+72
+73         proc contents data=hw_Data.insurance_t;
+74         run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+75
+76         *target variable is ins;
+77         proc print data=hw_data.insurance_T(obs=100);
+78         run;
+
+NOTE: There were 90 observations read from the data set HW_DATA.INSURANCE_T.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+79
+80         /************************************************************/
+81         *Determining variable types;
+82         /************************************************************/
+83         proc freq data=hw_data.insurance_t;
+84         	tables acctage;
+85         run;
+NOTE: There were 90 observations read from the data set HW_DATA.INSURANCE_T.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+86         /* acctage = continuous */
+87
+88         proc freq data=hw_data.insurance_t;
+89         	tables dda;
+90         run;
+NOTE: There were 90 observations read from the data set HW_DATA.INSURANCE_T.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+91         /* dda = binary */
+92
+93         proc freq data=hw_data.insurance_t;
+94         	tables ddabal;
+95         run;
+NOTE: There were 90 observations read from the data set HW_DATA.INSURANCE_T.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+96         /* ddabal = continuous */
+97
+98         proc freq data=hw_data.insurance_t;
+99         	tables dep;
+100        run;
+NOTE: There were 90 observations read from the data set HW_DATA.INSURANCE_T.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+101        /* dep = continuous */
+102
+103        proc freq data=hw_data.insurance_t;
+104        	tables depamt;
+105        run;
+NOTE: There were 90 observations read from the data set HW_DATA.INSURANCE_T.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+106        /* depamt = continuous */
+107
+108        proc freq data=hw_data.insurance_t;
+109        	tables cashbk;
+110        run;
+NOTE: There were 90 observations read from the data set HW_DATA.INSURANCE_T.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+111        /* cashbk = ordinal  */
+112
+113        proc freq data=hw_data.insurance_t;
+114        	tables checks;
+115        run;
+NOTE: There were 90 observations read from the data set HW_DATA.INSURANCE_T.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+116        /* checks = continuous */
+117
+118        proc freq data=hw_data.insurance_t;
+119        	tables dirdep;
+120        run;
+NOTE: There were 90 observations read from the data set HW_DATA.INSURANCE_T.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+121        /* dirdep = binary */
+122
+123        proc freq data=hw_data.insurance_t;
+124        	tables nsf;
+125        run;
+NOTE: There were 90 observations read from the data set HW_DATA.INSURANCE_T.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+126        /* nsf = binary  */
+127
+128        proc freq data=hw_data.insurance_t;
+129        	tables nsfamt;
+130        run;
+NOTE: There were 90 observations read from the data set HW_DATA.INSURANCE_T.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+131        /* nsfamt = continuous */
+132
+133        proc freq data=hw_data.insurance_t;
+134        	tables mmcred;
+135        run;
+NOTE: There were 90 observations read from the data set HW_DATA.INSURANCE_T.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+136
+137        /************************************************************/
+138        *Calculating p-values using effects coding;
+139        /************************************************************/
+140
+141        /* For tests of assoc. do ins second to make output more interpretable*/
+142        /* Maybe show extended p-value in appendix? */
+143
+144        /* Ins vs. Acctage (logistic regression) */
+145        proc logistic data=hw_data.insurance_t alpha=0.002;
+146        	model ins(event='1')=acctage/clodds=pl;
+147        	title 'Logistic Model (Effects Coding) with Age of Oldest Account';
+148        run;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.10 seconds
+      cpu time            0.09 seconds
+      
+
+149        *p-value for Analysis of Max Likelihood Estimates coefficient is 0.0079;
+150
+151
+152        /* Ins vs. Ddabal (Logistic Regression) */
+153        ods output parameterestimates=ddabal;
+154        proc logistic data=hw_data.insurance_t alpha=0.002;
+155        	model ins(event='1')=ddabal/clodds=pl;
+156        	title 'Logistic Model (Effects Coding) with Checking Account Balance';
+157        run;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+      
+
+158        *p-value for Analysis of Max Likelihood Estimates coefficient is <0.0001;
+159
+160
+161        /* Ins vs. Dep (Logistic Regression) */
+162        ods output parameterestimates=dep;
+163        proc logistic data=hw_data.insurance_t alpha=0.002;
+164        	model ins(event='1')=dep/clodds=pl;
+165        	title 'Logistic Model (Effects Coding) with Checking Deposits';
+166        run;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+167        *p-value for Analysis of Max Likelihood Estimates coefficient is <0.0001;
+168
+169        data dep1;
+170        	set dep;
+171        	format probchisq dollar30.29;
+172        run;
+
+NOTE: There were 2 observations read from the data set WORK.DEP.
+NOTE: The data set WORK.DEP1 has 2 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+173
+174        /* Ins vs. Depamt (Logistic Regression) */
+175        proc logistic data=hw_data.insurance_t alpha=0.002 outest=ins_depamt_reg;
+176        	model ins(event='1')=depamt/clodds=pl;
+177        	title 'Logistic Model (Effects Coding) with Total Amount Deposited';
+178        run;
+NOTE: The data set WORK.INS_DEPAMT_REG has 1 observations and 6 variables.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+179        *p-value for Analysis of Max Likelihood Estimates coefficient is 0.0004;
+180
+181        /* Ins vs. Checks (Logistic Regression) */
+182        proc logistic data=hw_data.insurance_t alpha=0.002;
+183        	model ins(event='1')=checks/clodds=pl;
+184        	title 'Logistic Model (Effects Coding) with Number of Checks WRITTEN';
+185        run;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+186        *p-value for Analysis of Max Likelihood Estimates coefficient is <0.0001;
+187
+188
+189        /* Ins vs. Nsfamt (Logistic Regression) */
+190        proc logistic data=hw_data.insurance_t alpha=0.002;
+191        	model ins(event='1')=nsfamt/clodds=pl;
+192        	title 'Logistic Model (Effects Coding) with Nsfamt';
+193        run;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+194        /* p-value for Analysis of Max Likelihood Estimates coefficieent is = 0.0001 */
+195        /* DF = 1 */
+196
+197        proc logistic data=hw_data.insurance_t alpha=0.002;
+198        	model ins(event='1')=phone/clodds=pl;
+199        	title 'Logistic Model (Effects Coding) with Phone';
+200        run;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+201
+202        proc logistic data=hw_data.insurance_t alpha=0.002;
+203        	model ins(event='1')=savbal/clodds=pl;
+204        	title 'Logistic Model (Effects Coding) with Savbal';
+205        run;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+206
+207        proc logistic data=hw_data.insurance_t alpha=0.002;
+208        	model ins(event='1')=atmamt/clodds=pl;
+209        	title 'Logistic Model (Effects Coding) with Atmamt';
+210        run;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+211
+212        proc logistic data=hw_data.insurance_t alpha=0.002;
+213        	model ins(event='1')=pos/clodds=pl;
+214        	title 'Logistic Model (Effects Coding) with pos';
+215        run;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+216
+217        proc logistic data=hw_data.insurance_t alpha=0.002;
+218        	model ins(event='1')=cdbal/clodds=pl;
+219        	title 'Logistic Model (Effects Coding) with cdbal';
+220        run;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+221
+222
+223        proc logistic data=hw_data.insurance_t alpha=0.002;
+224        	model ins(event='1')=irabal/clodds=pl;
+225        	title 'Logistic Model (Effects Coding) with irabal';
+226        run;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+227
+228        proc logistic data=hw_data.insurance_t alpha=0.002;
+229        	model ins(event='1')=mmbal/clodds=pl;
+230        	title 'Logistic Model (Effects Coding) with mmbal';
+231        run;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+232
+233        proc logistic data=hw_data.insurance_t alpha=0.002;
+234        	model ins(event='1')=hmval/clodds=pl;
+235        	title 'Logistic Model (Effects Coding) with hmval';
+236        run;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+237
+238
+239        /* Ins vs. Dirdep (MH Chi Square Test) */
+240        proc freq data=hw_data.insurance_t;
+241        	tables dirdep*ins/chisq expected cellchi2 nocol nopercent relrisk;
+242        	title "MH Chi Square Test, Ins. vs. Dirdep";
+243        run;
+NOTE: There were 90 observations read from the data set HW_DATA.INSURANCE_T.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+244        /* MH p-value is <0.0001 */
+245
+246        /* Ins vs. NSF (MH Chi Square Test) */
+247        proc freq data=hw_data.insurance_t;
+248        	tables nsf*ins/chisq expected cellchi2 nocol nopercent relrisk;
+249        	title "MH Chi Square Test, Ins. vs. Nsf.";
+250        run;
+NOTE: There were 90 observations read from the data set HW_DATA.INSURANCE_T.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+251        /* MH p-value is <0.0001 */
+252        /* DF = 1 */
+253        /* Test statistic = 43.2028 */
+254
+255        /* Ins vs. Cashbk - Binary vs. Ordinal (MH Chi Square Test) */
+256        proc freq data=hw_data.insurance_t;
+257        	tables cashbk*ins/chisq expected cellchi2 nocol nopercent relrisk;
+258        	title "MH Chi Square Test, Ins. vs. Cashbk";
+259        run;
+NOTE: There were 90 observations read from the data set HW_DATA.INSURANCE_T.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+260        /* MH p-value is 0.0007 */
+261
+262        /* Ins vs. Mmcred (MH Chi Square Test) */
+263        proc freq data=hw_data.insurance_t;
+264        	tables MMCRED*ins/chisq expected cellchi2 nocol nopercent relrisk;
+265        	title "MH Chi Square Test, Ins. vs. MMCRED";
+266        run;
+NOTE: There were 90 observations read from the data set HW_DATA.INSURANCE_T.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+267
+268        /* Ins vs. DDA (MH Chi Square Test) */
+269        proc freq data=hw_data.insurance_t;
+270        	tables dda*ins/chisq expected cellchi2 nocol nopercent relrisk;
+271        	title "MH Chi Square Test, Ins. vs. DDA";
+272        run;
+NOTE: There were 90 observations read from the data set HW_DATA.INSURANCE_T.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+273
+274        /* MH p-value <0.0001 */
+275
+276        /************************************************************/
+277        /* Provide a table of odds ratios for only binary predictor variables  */
+278        /* in relation to the target variable. */
+279        /************************************************************/
+280
+281        /************************************************************/
+282        /* Provide a summary of results around the linearity assumption of continuous variables. */
+283        /************************************************************/
+284
+285
+286        /************************************************************/
+287        /* Provide a summary of important data considerations */
+288        /************************************************************/
+289
