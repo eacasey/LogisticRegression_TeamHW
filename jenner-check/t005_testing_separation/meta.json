@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_testing_separation",
+  "source_file": "hw2/Testing_separation.sas",
+  "source_blob_sha": "2f0628e754e7670975938a6d640213600264cf41",
+  "source_commit": "a2f125d2dfd2049e69d0ab4e90026feaf8000231",
+  "notes": "Separation check by PROC FREQ and the cashbk/mmcred roll-up; lrhw1 library replaced by a mock insurance_t_bin built in autoexec.sas."
+}

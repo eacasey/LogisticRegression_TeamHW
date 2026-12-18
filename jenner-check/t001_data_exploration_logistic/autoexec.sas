@@ -1,0 +1,62 @@
+/* cap input rows for the captured run */
+options obs=100;
+
+/* mock insurance_t (90 rows) standing in for the course dataset */
+libname hw_data '.';
+/* mock insurance_t: 90 rows, deterministic */
+data hw_data.insurance_t;
+
+	do i = 1 to 90;
+		acctage = round(1 + mod(i*7,23) + mod(i,5)/2, 0.1);
+		dda = (mod(i,5) ne 0);
+		ddabal = round(300 + mod(i*137,2900) + 40*i*(mod(i,3)=0), 0.01);
+		dep = mod(i*3,17);
+		depamt = round(dep*210 + mod(i*53,400), 0.01);
+		cashbk = (mod(i,17)=0);
+		checks = mod(i*5,13);
+		dirdep = (mod(i,4)=0);
+		nsf = (mod(i,9)=0);
+		nsfamt = nsf*mod(i*11,40);
+		phone = mod(i,4);
+		teller = mod(i,6);
+		sav = (mod(i,3)=0);
+		savbal = sav*round(500+mod(i*91,4000),0.01);
+		atm = (mod(i,2)=0);
+		atmamt = atm*round(60+mod(i*29,700),0.01);
+		pos = mod(i*2,11);
+		posamt = round(pos*37+mod(i,19),0.01);
+		cd = (mod(i,10)=0);
+		cdbal = cd*round(2000+mod(i*313,9000),0.01);
+		ira = (mod(i,12)=0);
+		irabal = ira*round(1000+mod(i*211,7000),0.01);
+		loc = (mod(i,15)=0);
+		locbal = loc*round(800+mod(i*17,3000),0.01);
+		inv = (mod(i,14)=0);
+		invbal = inv*round(900+mod(i*19,5000),0.01);
+		ils = (mod(i,16)=0);
+		ilsbal = ils*round(700+mod(i*23,2500),0.01);
+		mm = (mod(i,11)=0);
+		mmbal = mm*round(1500+mod(i*41,6000),0.01);
+		mmcred = mm*(1+mod(i,3));
+		mtg = (mod(i,13)=0);
+		mtgbal = mtg*round(40000+mod(i*997,90000),0.01);
+		cc = (mod(i,3)=1);
+		ccbal = cc*round(100+mod(i*43,1800),0.01);
+		ccpurc = cc*mod(i,4);
+		sdb = (mod(i,18)=0);
+		income = round(25 + mod(i*13,90),1);
+		hmown = (mod(i,3) ne 0);
+		lores = 1 + mod(i,20);
+		hmval = round(60 + mod(i*17,300),1);
+		age = 20 + mod(i*3,60);
+		crscore = 540 + mod(i*7,300);
+		moved = (mod(i,19)=0);
+		inarea = (mod(i,7) ne 0);
+		branch = byte(65 + mod(i,5));
+		res = substr('RSU',1+mod(i,3),1);
+		ins = (mod(i,3)=0 and dda=1) or (mod(i,7)=0) or (mod(i,10)=0 and ddabal>1500);
+		if ira and mod(i,24)=0 then ins=0;
+		output;
+	end;
+	drop i;
+run;

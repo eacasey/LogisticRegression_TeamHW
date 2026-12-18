@@ -1,0 +1,91 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* mock insurance_t_bin (90 rows) standing in for the course dataset */
+5          libname lrhw1 '.';
+NOTE: Libref LRHW1 was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_3bba25da99054b96b2f963d527b58d4c
+6          /* mock insurance_t_bin (90 rows): binary flags, small ordinal bins, and the INS target */
+7          data lrhw1.insurance_t_bin;
+8          	do i = 1 to 90;
+9          		dda = (mod(i,5) ne 0);
+10         		cashbk = (mod(i,17)=0) + 2*(i in (30,60));
+11         		dirdep = (mod(i,4)=0);
+12         		nsf = (mod(i,9)=0);
+13         		sav = (mod(i,3)=0);
+14         		atm = (mod(i,2)=0);
+15         		ira = (mod(i,12)=0);
+16         		mm = (mod(i,11)=0);
+17         		mmcred = mm*(1+mod(i,3)) + 5*(i=88);
+18         		mtg = (mod(i,13)=0);
+19         		cc = (mod(i,3)=1);
+20         		if mod(i,10)=0 then cc = .;
+21         		ccpurc = cc*mod(i,4);
+22         		if cc = . then ccpurc = .;
+23         		branch = byte(65 + mod(i,5));
+24         		res = substr('RSU',1+mod(i,3),1);
+25         		ddabal_bin = 1 + mod(i,4);
+26         		acctage_bin = 1 + mod(i*3,4);
+27         		checks_bin = 1 + mod(i*5,4);
+28         		savbal_bin = 1 + mod(i*7,4);
+29         		ins = (mod(i,3)=0 and dda=1) or (mod(i,7)=0) or (mod(i,10)=0 and ddabal_bin>2);
+30         		if cashbk = 2 or mmcred = 5 then ins = 0;
+31         		output;
+32         	end;
+33         	drop i;
+34         run;
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      9 at 21:14
+
+NOTE: The data set LRHW1.INSURANCE_T_BIN has 90 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+35
+36         /* Checking all the variables for separation concerns by seeing if any of their levels  */
+37         /* have 0s for either level of the target variables -- Ike Ingle*/
+38
+39         proc freq data=lrhw1.insurance_t_bin;
+40         	tables (_all_)*ins;
+41         run;
+NOTE: There were 90 observations read from the data set LRHW1.INSURANCE_T_BIN.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+42
+43         /* CASHBK(0 in 2nd level), MMCRED (0 on only in 5th level) */
+44         /* These are only 2 variables with a full on 0 in their initial binned var */
+45         /* Do transformation on them now to roll up the 2nd level into the first for Number of Cash Back */
+46         /* and the 5th level of Money Market Credits  */
+47
+48         data lrhw1.insurance_t_rollup;
+49         	set lrhw1.insurance_t_bin;
+50          	if cashbk = 2 then cashbk = 1; /* this adjusts for the only 2 obs that had a 2 for cashbk and were both 0's for ins */
+51         	if mmcred = 5 then mmcred = 3; /* this adjusts for only 1 obs w/ a mmcred = 5 and rolls up to 3 since 0 obs = 4*/
+52         run;
+
+NOTE: There were 90 observations read from the data set LRHW1.INSURANCE_T_BIN.
+NOTE: The data set LRHW1.INSURANCE_T_ROLLUP has 90 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+53
+54         /* verify that all separation issues are met now */
+55         proc freq data=lrhw1.insurance_t_rollup;
+56         	tables (cashbk mmcred) * ins;
+57         run;
+NOTE: There were 90 observations read from the data set LRHW1.INSURANCE_T_ROLLUP.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

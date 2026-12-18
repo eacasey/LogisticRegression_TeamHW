@@ -1,0 +1,128 @@
+                                                   The Jenner System               18:50 Friday, December 18, 2026     1
+
+                                                   The FREQ Procedure
+
+                                                               Cumulative    Cumulative
+                                mm    Frequency     Percent     Frequency      Percent
+                                -------------------------------------------------------
+                                 0          82       91.11            82        91.11
+                                 1           8        8.89            90       100.00
+
+                                                                 Cumulative    Cumulative
+                              mmcred    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                                   0          82       91.11            82        91.11
+                                   1           2        2.22            84        93.33
+                                   2           3        3.33            87        96.67
+                                   3           3        3.33            90       100.00
+                                                   The Jenner System               18:50 Friday, December 18, 2026     2
+
+                                                   The FREQ Procedure
+
+                                                 Table of mm by mmcred
+
+                                 mm        mmcred
+
+                                 Frequency|
+                                 Percent  |
+                                 Row Pct  |
+                                 Col Pct  |       0|       1|       2|       3|  Total
+                                 ---------+--------+--------+--------+--------+
+                                        0 |     82 |      0 |      0 |      0 |     82
+                                          |  91.11 |   0.00 |   0.00 |   0.00 |  91.11
+                                          | 100.00 |   0.00 |   0.00 |   0.00 |
+                                          | 100.00 |   0.00 |   0.00 |   0.00 |
+                                 ---------+--------+--------+--------+--------+
+                                        1 |      0 |      2 |      3 |      3 |      8
+                                          |   0.00 |   2.22 |   3.33 |   3.33 |   8.89
+                                          |   0.00 |  25.00 |  37.50 |  37.50 |
+                                          |   0.00 | 100.00 | 100.00 | 100.00 |
+                                 ---------+--------+--------+--------+--------+
+                                 Total          82        2        3        3       90
+                                             91.11     2.22     3.33     3.33   100.00
+
+                                                   The Jenner System               18:50 Friday, December 18, 2026     3
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                                 Dependent Variable: mm                                                 
+
+                                         Number of Observations Read        90
+                                         Number of Observations Used        90
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   1   6.34858   6.34858    594.14    <.0001
+                           Error                  88   0.94031   0.01069                    
+                           Corrected Total        89   7.28889                              
+
+                               Root MSE             0.10337    R-Square            0.8710
+                               Dependent Mean       0.08889    Adj R-Sq            0.8695
+                               Coeff Var          116.29127
+
+                                                  Parameter Estimates                     
+
+                                                   Parameter  Standard                    
+                              Variable         DF   Estimate     Error   t Value  Pr > |t|
+                              ---------  --------  ---------  --------  --------  --------
+                              Intercept         1    0.01147   0.01135      1.01    0.3151
+                              mmcred            1    0.40988   0.01682     24.37    <.0001
+
+                                                   The Jenner System               18:50 Friday, December 18, 2026     4
+
+                                                   The CORR Procedure
+
+                                       Spearman Correlation Coefficients, N = 90
+                                              Prob > |r| under H0: Rho=0
+
+                                                            mm        mmcred
+
+                                          mm           1.00000       0.99873
+                                                                      <.0001
+
+                                          mmcred       0.99873       1.00000
+                                                        <.0001
+                                                   The Jenner System               18:50 Friday, December 18, 2026     5
+
+                                                   The FREQ Procedure
+
+                                                 Table of mm by mmcred
+
+                                 mm        mmcred
+
+                                 Frequency|
+                                 Percent  |
+                                 Row Pct  |
+                                 Col Pct  |       0|       1|       2|       3|  Total
+                                 ---------+--------+--------+--------+--------+
+                                        0 |     82 |      0 |      0 |      0 |     82
+                                          |  91.11 |   0.00 |   0.00 |   0.00 |  91.11
+                                          | 100.00 |   0.00 |   0.00 |   0.00 |
+                                          | 100.00 |   0.00 |   0.00 |   0.00 |
+                                 ---------+--------+--------+--------+--------+
+                                        1 |      0 |      2 |      3 |      3 |      8
+                                          |   0.00 |   2.22 |   3.33 |   3.33 |   8.89
+                                          |   0.00 |  25.00 |  37.50 |  37.50 |
+                                          |   0.00 | 100.00 | 100.00 | 100.00 |
+                                 ---------+--------+--------+--------+--------+
+                                 Total          82        2        3        3       90
+                                             91.11     2.22     3.33     3.33   100.00
+
+                                          Statistics for Table of mm by mmcred
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     3     90.0000    <.0001
+                                 Likelihood Ratio Chi-Square    3     53.9927    <.0001
+                                 Mantel-Haenszel Chi-Square     1     77.5185    <.0001
+                                 Phi Coefficient                       1.0000
+                                 Contingency Coefficient               0.7071
+                                 Cramer's V                            1.0000
+
+            WARNING: 75% of the cells have expected counts less than 5. Chi-Square may not be a valid test.
+
+                                                    Sample Size = 90
+

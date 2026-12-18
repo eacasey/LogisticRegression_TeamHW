@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_variable_categorization",
+  "source_file": "jacob_variable_catagorization.sas",
+  "source_blob_sha": "4e4ce099390aa08887eb0180f5859abd3b7d6fbe",
+  "source_commit": "a2f125d2dfd2049e69d0ab4e90026feaf8000231",
+  "notes": "PROC CONTENTS / MEANS / FREQ variable-type exploration; dt library replaced by a mock insurance_t built in autoexec.sas; the final PROC FREQ is not included."
+}
